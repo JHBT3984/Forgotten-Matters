@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#fff" />
+  <title>Forgotten Matters(FM) — How to purchase</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <aside class="site-sidebar">
+    <a class="site-logo-frame" href="index.html" aria-label="Forgotten Matters"><img src="assets/fm-logo.png" alt="Forgotten Matters" /></a>
+    <nav class="side-nav" aria-label="site navigation"><a href="archiving.html">archiving</a><a href="shop.html">shop</a><a href="how.html" aria-current="page">how</a></nav>
+    <button class="search-toggle side-search" aria-label="search" aria-expanded="false">search</button>
+  </aside>
+  <main class="page-main">
+    <section class="how-content page-content">
+      <p class="how-eyebrow">how to purchase</p>
+      <h1>구매 방법</h1>
+      <p class="how-instruction">구매하고 싶은 상품의 주인에게 이메일로 구매 의사를 보냅니다.</p>
+      <form class="purchase-email-form" id="purchase-email-form">
+        <label for="owner-email">상품 주인의 이메일 주소</label>
+        <div class="purchase-email-row">
+          <input id="owner-email" name="owner-email" type="email" autocomplete="email" placeholder="이메일 주소를 입력하세요" required />
+          <button type="submit">이메일 작성하기 ↗</button>
+        </div>
+        <p class="purchase-email-feedback" role="status">입력한 주소로 이메일 작성 창을 엽니다.</p>
+      </form>
+    </section>
+  </main>
+  <dialog class="search-dialog"><form method="dialog"><button class="close" aria-label="닫기">×</button><label for="query">search</label><div class="search-row"><input id="query" type="search"><button class="submit-search">search ↗</button></div></form></dialog>
+  <script src="supabase-config.js"></script><script src="script.js"></script>
+</body>
+</html>

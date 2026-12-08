@@ -1,39 +1,335 @@
-const works=[
- {id:'FM-001',category:'문구•도서류',price:'80,000',oldPrice:'116,000',sale:true,best:true,shape:'vase'},
- {id:'FM-002',category:'몸단장류',price:'960,000',oldPrice:'1,240,000',sale:true,best:true,shape:'chair'},
- {id:'FM-003',category:'옷•가방•악세서리류',price:'154,000',oldPrice:'180,000',sale:true,shape:'leaf'},
- {id:'FM-004',category:'굿즈•장식품•취미류',price:'120,000',shape:'bell'},
- {id:'FM-005',category:'전자기기•생활주방물품류',price:'21,800',shape:'lamp'},
- {id:'FM-006',category:'문구•도서류',price:'150,000',oldPrice:'180,000',sale:true,shape:'stone'},
- {id:'FM-007',category:'몸단장류',price:'33,000',shape:'thread'},
- {id:'FM-008',category:'옷•가방•악세서리류',price:'26,000',shape:'box'}
-];
-const drawings={
- vase:`<path d="M43 15h34l-5 18c-1 5-8 8-8 15v32c0 7 8 9 8 15H28c0-6 8-8 8-15V48c0-7-7-10-8-15l-5-18z"/><path d="M35 31h50M40 51h39"/>`,
- chair:`<path d="M29 22l11 2 8 36M71 21l-8 39M27 59h48M32 59l-7 34M70 59l8 34M42 58l-2 35M63 59l3 34"/>`,
- leaf:`<path d="M48 88C37 66 29 42 46 17c12 18 16 41 2 70M48 65c2-21 13-35 30-42 1 22-9 37-30 48M47 76C34 58 20 54 11 57c8 18 20 25 38 26"/><path d="M48 91V29M49 68l24-37M46 77 20 59"/>`,
- bell:`<path d="M50 15c-15 0-25 13-25 31v19L17 77h66L75 65V46c0-18-10-31-25-31zM42 82c1 9 4 13 8 13s7-4 8-13M44 15c0-7 12-7 12 0"/>`,
- lamp:`<path d="M50 15 25 49h50L50 15zM50 49v32M39 82h22M50 82v13M35 95h30"/><path d="M33 51h34"/>`,
- stone:`<path d="M18 70 25 39l19-18 30 6 13 29-8 26-32 9-23-10z"/><path d="m27 62 18-23 25-9M44 84l14-18 25-10"/>`,
- thread:`<path d="M25 29c18-18 45-9 50 8s-7 28-24 26-25 7-20 19 25 18 43 1M31 34c-10 13-4 31 13 35s23 16 14 25M70 27c-8 10-8 18 0 25"/><circle cx="26" cy="29" r="4"/>`,
- box:`<path d="m20 37 30-17 30 17v38L50 93 20 75zM20 37l30 18 30-18M50 55v38M35 28l30 18"/>`
-};
-function artwork(shape){return `<svg viewBox="0 0 100 110" fill="none" stroke="#202020" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="50" cy="99" rx="34" ry="3" fill="#d8d8d5" stroke="none"/>${drawings[shape]}</svg>`}
-function archiveCard(w){return `<a class="object-card archive-card" href="product.html?id=${encodeURIComponent(w.id)}&collection=archive" data-kind="${w.category}" data-search="${w.category.toLowerCase()} ${w.code.toLowerCase()} ${(w.name||'').toLowerCase()}"><div class="object-art archive-art"><img class="archive-front" src="${w.front}" alt="${w.name||w.code} 앞면"><img class="archive-back" src="${w.back}" alt="${w.name||w.code} 뒷면"></div><div class="object-info"><div class="object-meta"><span>${w.name||w.code}</span><span>${w.code}</span></div></div></a>`}
-function card(w,forSale=true){const open=`<a class="object-card ${forSale?'':'archive-card'}" href="product.html?id=${w.id}" ${forSale?'':'target="_blank" rel="noopener"'} data-kind="${w.category}" data-search="${w.category.toLowerCase()}">`,close='</a>';return `${open}<div class="object-art">${artwork(w.shape)}</div><div class="object-info">${forSale?`<div class="price-line"><strong>₩${w.price}</strong>${w.oldPrice?`<del>₩${w.oldPrice}</del>`:''}</div><div class="product-tags">${w.sale?'<span class="sale-tag">SALE</span>':''}${w.best?'<span class="best-tag">BEST</span>':''}<span class="category-tag">${w.category}</span></div>`:`<div class="product-tags"><span class="category-tag">${w.category}</span></div>`}</div>${close}`}
-const selected=document.querySelector('#selected-grid'),archive=document.querySelector('#archive-grid');
-if(selected)selected.innerHTML=works.slice(0,10).map(w=>card(w,true)).join('');
-const archiveItems=window.archiveWorks||[];
-if(archive){archiveItems.sort((a,b)=>a.category.localeCompare(b.category,'ko')||a.name.localeCompare(b.name,'ko')||a.code.localeCompare(b.code,'ko',{numeric:true}));archive.innerHTML=archiveItems.map(archiveCard).join('')}
-if(document.querySelector('#archive-grid')&&document.querySelector('.home-main')){const counts={},preview=archiveItems.filter(item=>{counts[item.category]=(counts[item.category]||0)+1;return counts[item.category]<=2}).slice(0,10);document.querySelector('#archive-grid').innerHTML=preview.map(archiveCard).join('')}
-function setActiveNav(){const page=location.pathname.split('/').pop()||'index.html',active=page==='product.html'?'archiving':page==='archiving.html'?'archiving':page==='shop.html'||page==='shop-all.html'?'shop':page==='archiving-all.html'?'archiving':'';document.querySelectorAll('.side-nav a').forEach(link=>{if(link.getAttribute('href')===`${active}.html`)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current')})}setActiveNav();
-document.querySelectorAll('.filter').forEach(btn=>btn.addEventListener('click',()=>{const collection=btn.closest('.collection'),group=btn.closest('.filters'),grid=collection?.querySelector('.object-grid');group?.querySelectorAll('.filter').forEach(filter=>filter.classList.toggle('active',filter===btn));grid?.querySelectorAll('.object-card').forEach(el=>el.hidden=el.dataset.kind!==btn.dataset.filter)}));
-document.querySelector('#sort')?.addEventListener('change',e=>{const sorted=[...works].sort((a,b)=>e.target.value==='new'?b.year-a.year:a.year-b.year);archive.innerHTML=sorted.map(w=>card(w,false)).join('')});
-const dialog=document.querySelector('.search-dialog');document.querySelector('.search-toggle').addEventListener('click',()=>{dialog.showModal();document.querySelector('.search-toggle').setAttribute('aria-expanded','true');document.querySelector('#query').focus()});dialog.querySelector('.close').addEventListener('click',()=>document.querySelector('.search-toggle').setAttribute('aria-expanded','false'));
-function runSearch(){const q=document.querySelector('#query').value.trim().toLowerCase();if(!q)return;dialog.close();document.querySelector('.search-toggle').setAttribute('aria-expanded','false');if(!selected){location.href=`archiving.html?q=${encodeURIComponent(q)}`;return}document.querySelector('.filter.active')?.classList.remove('active');document.querySelector('[data-filter="all"]')?.classList.add('active');document.querySelectorAll('#selected-grid .object-card').forEach(el=>el.hidden=!el.dataset.search.includes(q));document.querySelector('#shop').scrollIntoView({behavior:'smooth'});}
-document.querySelector('.submit-search').addEventListener('click',runSearch);document.querySelector('#query').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();runSearch()}});document.querySelector('.search-toggle').addEventListener('click',()=>{document.querySelector('#query').value='';document.querySelectorAll('#selected-grid .object-card').forEach(el=>el.hidden=false)});
-const archiveQuery=new URLSearchParams(location.search).get('q');if(archiveQuery&&archive){archive.querySelectorAll('.object-card').forEach(el=>el.hidden=!el.dataset.search.includes(archiveQuery.toLowerCase()));document.querySelector('#archive')?.scrollIntoView()}
-const productId=new URLSearchParams(location.search).get('id'),product=works.find(w=>w.id===productId);if(product&&document.querySelector('#detail-art')){document.querySelector('#detail-art').innerHTML=artwork(product.shape);document.querySelector('#detail-category').textContent=product.category;document.querySelector('#detail-category-title').textContent=product.category;document.querySelector('#detail-price').textContent=`₩${product.price}`;document.querySelector('#detail-old-price').textContent=product.oldPrice?`₩${product.oldPrice}`:'';document.querySelector('#detail-tags').innerHTML=`${product.sale?'<span class="sale-tag">SALE</span>':''}${product.best?'<span class="best-tag">BEST</span>':''}`;const qty=document.querySelector('#quantity'),total=document.querySelector('#detail-total');const refreshTotal=()=>total.textContent=`₩${(Number(product.price.replaceAll(',',''))*Number(qty.value)).toLocaleString('ko-KR')}`;document.querySelectorAll('[data-qty]').forEach(button=>button.addEventListener('click',()=>{qty.value=Math.max(1,Number(qty.value)+(button.dataset.qty==='plus'?1:-1));refreshTotal()}));qty.addEventListener('input',()=>{qty.value=Math.max(1,Number(qty.value)||1);refreshTotal()});refreshTotal();document.querySelector('.favorite-button')?.addEventListener('click',e=>{e.currentTarget.classList.toggle('selected')});document.querySelector('.bag-button')?.addEventListener('click',e=>{e.currentTarget.classList.toggle('selected');e.currentTarget.textContent=e.currentTarget.classList.contains('selected')?'✓':'＋'});}
-const detailRoot=document.querySelector('#detail-art');if(detailRoot){const back=document.createElement('a'),referrer=(()=>{try{return document.referrer&&new URL(document.referrer).origin===location.origin?document.referrer:''}catch{return ''}})(),collection=new URLSearchParams(location.search).get('collection');back.className='detail-back';back.href=referrer||((collection==='archive')?'archiving.html':'shop.html');back.textContent='← 뒤로';document.querySelector('.product-breadcrumb')?.before(back)}
-const archiveProduct=archiveItems.find(w=>w.id===productId);
-if(archiveProduct&&document.querySelector('#detail-art')){document.body.classList.add('archive-product');document.querySelector('.product-breadcrumb').href='archiving.html';document.querySelector('.product-breadcrumb').innerHTML=`archiving <span>›</span> <span>${archiveProduct.category}</span>`;document.querySelector('#detail-category-title').textContent=archiveProduct.name||archiveProduct.code;document.querySelector('#detail-art').innerHTML=`<img src="${archiveProduct.front}" alt="${archiveProduct.name||archiveProduct.code}">`;document.querySelector('.detail-description').textContent=archiveProduct.description||'';const extra=[archiveProduct.period,archiveProduct.materials&&`재질·출처: ${archiveProduct.materials}`,`소장품 번호 ${archiveProduct.code}`].filter(Boolean).join(' · ');let meta=document.querySelector('.archive-detail-meta');if(!meta){meta=document.createElement('p');meta.className='archive-detail-meta';document.querySelector('.detail-description').after(meta)}meta.textContent=extra;document.querySelector('#detail-tags').innerHTML='';}
+const archiveItems = window.archiveWorks || [];
+const shopItems = archiveItems.filter((item) => item.shopEligible);
+const supabaseConfig = window.SUPABASE_CONFIG || {};
+let supabasePromise;
+let soldStates = {};
+
+function getSupabase() {
+  if (!supabaseConfig.supabaseUrl || !supabaseConfig.supabaseAnonKey) {
+    return Promise.reject(new Error('Supabase is not configured'));
+  }
+  if (!supabasePromise) {
+    supabasePromise = import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm')
+      .then(({ createClient }) => createClient(supabaseConfig.supabaseUrl, supabaseConfig.supabaseAnonKey));
+  }
+  return supabasePromise;
+}
+
+function displayTitle(item) {
+  return item.catalogueTitle || item.name || item.captionCode || item.code;
+}
+
+function statusLabel(item) {
+  const status = item.shopStatus || '';
+  if (status.includes('고민')) return '고민 중';
+  if (status.includes('판매')) return '판매 중';
+  if (status.includes('나눔')) return '나눔 예정';
+  if (status.includes('기부')) return '기부 예정';
+  if (status.includes('양도')) return '양도 예정';
+  return '판매 중';
+}
+
+function shopCaption(text) {
+  return (text || '')
+    .replace(/\s*박물관에서\s*소장\s*후\s*[^.]*?(?:예정|될 예정)\.?/gu, '')
+    .trim();
+}
+
+function archiveCard(item, collection = 'archive') {
+  const code = item.captionCode || item.code;
+  const title = displayTitle(item);
+  const isShop = collection === 'shop';
+  const badge = isShop ? `<span class="status-tag">${statusLabel(item)}</span>` : '';
+  return `<a class="object-card archive-card ${isShop ? 'shop-card' : ''}" href="product.html?id=${encodeURIComponent(item.id)}&collection=${collection}" data-item-id="${item.id}" data-kind="${item.category}" data-search="${(item.category + ' ' + code + ' ' + item.code + ' ' + title).toLowerCase()}">
+    <div class="object-art archive-art"><img class="archive-front" src="${item.front}" alt="${title} 앞면"><img class="archive-back" src="${item.back}" alt="${title} 뒷면"><span class="sold-indicator" aria-label="판매 완료" hidden></span></div>
+    <div class="object-info"><div class="object-meta"><span>${title}</span><span>${code}</span></div><div class="product-tags">${badge}<span class="category-tag">${item.category}</span></div></div>
+  </a>`;
+}
+
+function refreshCardSoldState(itemId, sold) {
+  soldStates[itemId] = sold;
+  document.querySelectorAll(`.object-card[data-item-id="${CSS.escape(itemId)}"]`).forEach((card) => {
+    const mark = card.querySelector('.sold-indicator');
+    const badge = card.querySelector('.status-tag');
+    if (mark) mark.hidden = !sold;
+    if (badge && sold) badge.textContent = '판매 완료';
+  });
+}
+
+async function loadSoldStates() {
+  try {
+    const client = await getSupabase();
+    const { data, error } = await client.from('shop_sale_state').select('item_id,is_sold');
+    if (error) throw error;
+    (data || []).forEach(({ item_id, is_sold }) => refreshCardSoldState(item_id, is_sold));
+  } catch (error) {
+    console.info('판매 상태는 관리자 설정 후 표시됩니다.', error.message);
+  }
+}
+
+const selectedGrid = document.querySelector('#selected-grid');
+const archiveGrid = document.querySelector('#archive-grid');
+if (selectedGrid) {
+  const ordered = [...shopItems].sort((a, b) => displayTitle(a).localeCompare(displayTitle(b), 'ko') || (a.captionCode || a.code).localeCompare(b.captionCode || b.code, 'ko', { numeric: true }));
+  const visible = document.querySelector('.home-main') ? ordered.slice(0, 10) : ordered;
+  selectedGrid.innerHTML = visible.map((item) => archiveCard(item, 'shop')).join('');
+}
+if (archiveGrid) {
+  const ordered = [...archiveItems].sort((a, b) => displayTitle(a).localeCompare(displayTitle(b), 'ko') || a.code.localeCompare(b.code, 'ko', { numeric: true }));
+  archiveGrid.innerHTML = ordered.map((item) => archiveCard(item, 'archive')).join('');
+  if (document.querySelector('.home-main')) {
+    const counts = {};
+    const preview = ordered.filter((item) => {
+      counts[item.category] = (counts[item.category] || 0) + 1;
+      return counts[item.category] <= 2;
+    }).slice(0, 10);
+    archiveGrid.innerHTML = preview.map((item) => archiveCard(item, 'archive')).join('');
+  }
+}
+
+function setActiveNav() {
+  const page = location.pathname.split('/').pop() || 'index.html';
+  const collection = new URLSearchParams(location.search).get('collection');
+  const active = page === 'product.html' ? (collection === 'shop' ? 'shop' : 'archiving') : page === 'archiving.html' || page === 'archiving-all.html' ? 'archiving' : page === 'shop.html' || page === 'shop-all.html' ? 'shop' : '';
+  document.querySelectorAll('.side-nav a').forEach((link) => {
+    if (link.getAttribute('href') === `${active}.html`) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  });
+}
+setActiveNav();
+
+document.querySelectorAll('.filter').forEach((button) => button.addEventListener('click', () => {
+  const filters = button.closest('.filters');
+  const grid = button.closest('.collection')?.querySelector('.object-grid');
+  filters?.querySelectorAll('.filter').forEach((filter) => filter.classList.toggle('active', filter === button));
+  grid?.querySelectorAll('.object-card').forEach((card) => {
+    card.hidden = button.dataset.filter !== 'all' && card.dataset.kind !== button.dataset.filter;
+  });
+}));
+
+const searchDialog = document.querySelector('.search-dialog');
+const searchToggle = document.querySelector('.search-toggle');
+if (searchDialog && searchToggle) {
+  searchToggle.addEventListener('click', () => {
+    searchDialog.showModal();
+    searchToggle.setAttribute('aria-expanded', 'true');
+    document.querySelector('#query')?.focus();
+  });
+  searchDialog.querySelector('.close')?.addEventListener('click', () => searchToggle.setAttribute('aria-expanded', 'false'));
+  searchToggle.addEventListener('click', () => {
+    const input = document.querySelector('#query');
+    if (input) input.value = '';
+    document.querySelectorAll('#selected-grid .object-card').forEach((card) => { card.hidden = false; });
+  });
+  function runSearch() {
+    const query = document.querySelector('#query')?.value.trim().toLowerCase();
+    if (!query) return;
+    searchDialog.close();
+    searchToggle.setAttribute('aria-expanded', 'false');
+    if (!selectedGrid) {
+      location.href = `archiving.html?q=${encodeURIComponent(query)}`;
+      return;
+    }
+    document.querySelectorAll('#selected-grid .object-card').forEach((card) => { card.hidden = !card.dataset.search.includes(query); });
+    document.querySelector('#shop')?.scrollIntoView({ behavior: 'smooth' });
+  }
+  document.querySelector('.submit-search')?.addEventListener('click', runSearch);
+  document.querySelector('#query')?.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter') { event.preventDefault(); runSearch(); }
+  });
+}
+
+const archiveQuery = new URLSearchParams(location.search).get('q');
+if (archiveQuery && archiveGrid) {
+  archiveGrid.querySelectorAll('.object-card').forEach((card) => { card.hidden = !card.dataset.search.includes(archiveQuery.toLowerCase()); });
+}
+
+function statusTag(label, sold = false) {
+  const span = document.createElement('span');
+  span.className = `status-tag${sold ? ' sold-tag' : ''}`;
+  span.textContent = sold ? '판매 완료' : label;
+  return span;
+}
+
+function showAdminLoginDialog(client, onSuccess) {
+  let dialog = document.querySelector('#admin-login-dialog');
+  if (!dialog) {
+    dialog = document.createElement('dialog');
+    dialog.id = 'admin-login-dialog';
+    dialog.className = 'search-dialog admin-login-dialog';
+    dialog.innerHTML = `<form method="dialog"><button type="button" class="close" aria-label="닫기">×</button><label for="admin-email">관리자 로그인</label><p class="admin-login-note">관리자로 등록된 이메일로 로그인 링크를 보내드립니다.</p><div class="search-row"><input id="admin-email" type="email" autocomplete="email" placeholder="이메일 주소" required><button class="submit-search" type="submit">로그인 링크 받기</button></div><p class="admin-login-feedback" role="status"></p></form>`;
+    document.body.append(dialog);
+    dialog.querySelector('.close').addEventListener('click', () => dialog.close());
+    dialog.querySelector('form').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const email = dialog.querySelector('#admin-email').value.trim();
+      const feedback = dialog.querySelector('.admin-login-feedback');
+      const submit = dialog.querySelector('.submit-search');
+      submit.disabled = true;
+      feedback.textContent = '로그인 링크를 보내는 중입니다.';
+      try {
+        const { error } = await client.auth.signInWithOtp({ email, options: { emailRedirectTo: new URL('index.html', location.href).href } });
+        if (error) throw error;
+        feedback.textContent = '메일로 전송된 로그인 링크를 누르면 메인페이지로 돌아옵니다.';
+      } catch {
+        feedback.textContent = '로그인 링크를 보내지 못했습니다. 이메일 주소를 확인해 주세요.';
+      } finally { submit.disabled = false; }
+    });
+  }
+  dialog.showModal();
+  onSuccess?.();
+}
+
+const homeAdminEntry = document.querySelector('.admin-entry');
+if (homeAdminEntry) {
+  let homeAdminClient;
+  const refreshHomeAdminEntry = async (client) => {
+    try {
+      const { data, error } = await client.rpc('is_shop_admin');
+      if (error) throw error;
+      homeAdminEntry.textContent = data === true ? '판매 상태 관리' : '관리자 로그인';
+      homeAdminEntry.dataset.admin = data === true ? 'true' : 'false';
+    } catch {
+      homeAdminEntry.textContent = '관리자 로그인';
+      homeAdminEntry.dataset.admin = 'false';
+    }
+  };
+  getSupabase().then(async (client) => {
+    homeAdminClient = client;
+    await refreshHomeAdminEntry(client);
+    client.auth.onAuthStateChange((_event, session) => {
+      if (session) refreshHomeAdminEntry(client);
+      else {
+        homeAdminEntry.textContent = '관리자 로그인';
+        homeAdminEntry.dataset.admin = 'false';
+      }
+    });
+  }).catch(() => {});
+  homeAdminEntry.addEventListener('click', async () => {
+    if (homeAdminEntry.dataset.admin === 'true') {
+      location.href = 'shop-all.html';
+      return;
+    }
+    homeAdminEntry.disabled = true;
+    try {
+      const client = homeAdminClient || await getSupabase();
+      await refreshHomeAdminEntry(client);
+      if (homeAdminEntry.dataset.admin === 'true') {
+        location.href = 'shop-all.html';
+        return;
+      }
+      showAdminLoginDialog(client);
+    } catch {
+      window.alert('로그인 서비스를 연결할 수 없습니다. 잠시 후 다시 시도해 주세요.');
+    } finally { homeAdminEntry.disabled = false; }
+  });
+}
+
+async function initializeShopAdmin(item, actions, cardCode) {
+  let client;
+  try { client = await getSupabase(); } catch { return; }
+  const detailStatus = document.querySelector('.detail-title-row .product-tags');
+  const soldMark = document.querySelector('#detail-art .sold-indicator');
+  const setState = (sold) => {
+    soldStates[item.id] = sold;
+    refreshCardSoldState(item.id, sold);
+    if (soldMark) soldMark.hidden = !sold;
+    if (detailStatus) {
+      detailStatus.replaceChildren(statusTag(statusLabel(item), sold));
+    }
+  };
+  try {
+    const { data, error } = await client.from('shop_sale_state').select('is_sold').eq('item_id', item.id).maybeSingle();
+    if (error) throw error;
+    setState(!!data?.is_sold);
+  } catch { setState(false); }
+
+  const renderAdmin = async () => {
+    try {
+      const { data, error } = await client.rpc('is_shop_admin');
+      if (error) throw error;
+      actions.querySelector('.admin-action')?.remove();
+      if (data === true) {
+        const soldButton = document.createElement('button');
+        soldButton.type = 'button';
+        soldButton.className = 'admin-action sold-toggle';
+        soldButton.textContent = soldStates[item.id] ? '판매 완료 취소' : '판매 완료 처리';
+        soldButton.addEventListener('click', async () => {
+          soldButton.disabled = true;
+          try {
+            const { error: updateError } = await client.rpc('set_shop_item_sold', { p_item_id: item.id, p_is_sold: !soldStates[item.id] });
+            if (updateError) throw updateError;
+            setState(!soldStates[item.id]);
+            soldButton.textContent = soldStates[item.id] ? '판매 완료 취소' : '판매 완료 처리';
+          } catch { soldButton.textContent = '저장 오류'; }
+          finally { soldButton.disabled = false; }
+        });
+        actions.append(soldButton);
+      }
+    } catch { /* Public visitors cannot query or invoke the private admin list. */ }
+  };
+  await renderAdmin();
+  client.auth.onAuthStateChange(() => { renderAdmin(); });
+  if (cardCode) loadSoldStates();
+}
+
+const productId = new URLSearchParams(location.search).get('id');
+const archiveProduct = archiveItems.find((item) => item.id === productId);
+const detailRoot = document.querySelector('#detail-art');
+if (archiveProduct && detailRoot) {
+  const collection = new URLSearchParams(location.search).get('collection');
+  const isShopProduct = collection === 'shop' && archiveProduct.shopEligible;
+  const code = archiveProduct.captionCode || archiveProduct.code;
+  const title = displayTitle(archiveProduct);
+  document.body.classList.add(isShopProduct ? 'shop-product' : 'archive-product');
+  const breadcrumb = document.querySelector('.product-breadcrumb');
+  breadcrumb.href = isShopProduct ? 'shop.html' : 'archiving.html';
+  breadcrumb.innerHTML = `${isShopProduct ? 'shop' : 'archiving'} <span>›</span> <span>${archiveProduct.category}</span>`;
+  document.querySelector('#detail-category-title').textContent = title;
+  detailRoot.innerHTML = `<img src="${archiveProduct.front}" alt="${title}"><span class="sold-indicator" aria-label="판매 완료" hidden></span>`;
+    document.querySelector('.detail-description').textContent = shopCaption(archiveProduct.description);
+  const meta = document.createElement('div');
+  meta.className = 'archive-detail-meta';
+  if (isShopProduct) {
+    const facts = [
+      ['카테고리', archiveProduct.category],
+      ['크기', archiveProduct.size || '도록에 크기 정보 없음'],
+      ['기록 시기', archiveProduct.period],
+      ['출처·재질·색', archiveProduct.materials]
+    ].filter(([, value]) => value);
+    meta.innerHTML = facts.map(([label, value]) => `<div class="detail-fact"><dt>${label}</dt><dd>${value}</dd></div>`).join('');
+    document.querySelector('.detail-description').before(Object.assign(document.createElement('h2'), { className: 'caption-heading', textContent: '캡션' }));
+    document.querySelector('.detail-description').after(meta);
+    document.querySelector('#detail-tags').replaceChildren(statusTag(statusLabel(archiveProduct)));
+    const actions = document.querySelector('.detail-actions');
+    actions.replaceChildren();
+    initializeShopAdmin(archiveProduct, actions, code);
+  } else {
+    const facts = [['크기', archiveProduct.size], ['기록 시기', archiveProduct.period], ['출처·재질·색', archiveProduct.materials]].filter(([, value]) => value);
+    meta.innerHTML = facts.map(([label, value]) => `<div class="detail-fact"><dt>${label}</dt><dd>${value}</dd></div>`).join('');
+    document.querySelector('.detail-description').after(meta);
+  }
+}
+
+const detailBack = document.querySelector('.detail-back');
+if (detailRoot && !detailBack) {
+  const back = document.createElement('a');
+  const referrer = (() => { try { return document.referrer && new URL(document.referrer).origin === location.origin ? document.referrer : ''; } catch { return ''; } })();
+  back.className = 'detail-back';
+  back.href = referrer || (new URLSearchParams(location.search).get('collection') === 'archive' ? 'archiving.html' : 'shop.html');
+  back.textContent = '← 뒤로';
+  document.querySelector('.product-breadcrumb')?.before(back);
+}
+
+const purchaseEmailForm = document.querySelector('#purchase-email-form');
+purchaseEmailForm?.addEventListener('submit', (event) => {
+  event.preventDefault();
+  const email = purchaseEmailForm.querySelector('#owner-email').value.trim();
+  const subject = encodeURIComponent('구매 의사 전달');
+  const body = encodeURIComponent('안녕하세요. 상품 구매 의사를 전합니다.');
+  const feedback = purchaseEmailForm.querySelector('.purchase-email-feedback');
+  feedback.textContent = '메일 앱에서 내용을 확인한 뒤 전송해 주세요.';
+  window.location.href = `mailto:${encodeURIComponent(email)}?subject=${subject}&body=${body}`;
+});
+
+loadSoldStates();

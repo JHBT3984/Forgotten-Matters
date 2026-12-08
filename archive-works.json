@@ -10,7 +10,11 @@
     "description": "유행이어서 구매하게 된 장식. 마지막 사용일은 26년 3월이며, 이후로 잊혀지고 박물관에서 소장함.",
     "materials": "CU편의점, 플라스틱, 흰색",
     "catalogueTitle": "가나디 뚜껑 장식",
-    "captionCode": "DY-019"
+    "captionCode": "DY-019",
+    "shopEligible": true,
+    "shopStatus": "나눔",
+    "size": "4.5cm×4.5cm×5.5cm",
+    "cataloguePage": 231
   },
   {
     "id": "goods-sh-022",
@@ -23,7 +27,11 @@
     "description": "가오나시를 좋아해서 갖게 된 문종. 마지막 사용일은 22년 이전이며, 이후로 잊혀짐.",
     "materials": "기억 안 남, 철, 검은색",
     "catalogueTitle": "가오나시 종",
-    "captionCode": "SH-022"
+    "captionCode": "SH-022",
+    "shopEligible": true,
+    "shopStatus": "고민 중",
+    "size": "8cm×3cm×24cm",
+    "cataloguePage": 257
   },
   {
     "id": "goods-sh-009",
@@ -49,7 +57,11 @@
     "description": "선물받은 키링. 사용되지 않았으 며, 이후로 잊혀지고 박물관에서 소장함",
     "materials": "- , 페브릭, 회색",
     "catalogueTitle": "고양이 키링",
-    "captionCode": "EH-009"
+    "captionCode": "EH-009",
+    "shopEligible": true,
+    "shopStatus": "판매",
+    "size": "9cm×8cm",
+    "cataloguePage": 211
   },
   {
     "id": "goods-sh-023",
@@ -62,7 +74,11 @@
     "description": "귀여워서 비싸게 주고 구매하게 된 꽃병. 마지막 사용일은 25년도이며, 이후로 잊혀짐.",
     "materials": "행궁동 편집샵, 플라스틱, 검은색",
     "catalogueTitle": "꽃병",
-    "captionCode": "SH-023"
+    "captionCode": "SH-023",
+    "shopEligible": true,
+    "shopStatus": "고민 중",
+    "size": "7cm×4cm×7cm",
+    "cataloguePage": 259
   },
   {
     "id": "goods-dy-026",
@@ -70,7 +86,12 @@
     "name": "눙눙이 스티커",
     "category": "굿즈•장식품•취미류",
     "front": "assets/archive/goods/DY-026-front.jpg",
-    "back": "assets/archive/goods/DY-026-back.jpg"
+    "back": "assets/archive/goods/DY-026-back.jpg",
+    "shopEligible": true,
+    "shopStatus": "나눔",
+    "catalogueTitle": "눙눙이 스티커",
+    "size": "4.5cm×4.5cm",
+    "cataloguePage": 243
   },
   {
     "id": "goods-lj-008",
@@ -122,7 +143,11 @@
     "description": "술을 마시고 뽑은 키링. 마지막 사용일은 26년 10월이며, 이후로 잊혀지고 박물관에서소장함",
     "materials": "수원 인형뽑기 가게, 솜, 노랑",
     "catalogueTitle": "따라큐 키링",
-    "captionCode": "SH-010"
+    "captionCode": "SH-010",
+    "shopEligible": true,
+    "shopStatus": "양도",
+    "size": "5.5cm×4cm×10cm",
+    "cataloguePage": 247
   },
   {
     "id": "goods-dy-009",
@@ -161,7 +186,11 @@
     "description": "맥날 세트로 구매한 굿즈. 마지막 사용일은 25년 4월이며, 이후로 잊혀지고 박물관에서 소장함.",
     "materials": "맥도날드, 플라스틱, 파란색",
     "catalogueTitle": "마인크래프트 굿즈",
-    "captionCode": "DY-021"
+    "captionCode": "DY-021",
+    "shopEligible": true,
+    "shopStatus": "나눔",
+    "size": "5cm×3.5cm×7.5cm",
+    "cataloguePage": 235
   },
   {
     "id": "goods-sh-014",
@@ -174,7 +203,11 @@
     "description": "유행이어서 사고 싶어 구매하게 된 심신안정용 말랑이. 마지막 사용일은 26년 9월이며, 이후로 잊혀짐.",
     "materials": "행궁동 문구점, 말랑이, 초록색",
     "catalogueTitle": "말랑이",
-    "captionCode": "SH-014"
+    "captionCode": "SH-014",
+    "shopEligible": true,
+    "shopStatus": "양도",
+    "size": "6cm×7cm×4cm",
+    "cataloguePage": 279
   },
   {
     "id": "goods-eh-020",
@@ -187,7 +220,11 @@
     "description": "선물받은 미쿠 피규어. 마지막 사용일은 26년 5월이며, 이후로 잊혀지고 박물관에서 소장하게 됨.",
     "materials": "JS store, PVC, 민트 등",
     "catalogueTitle": "미쿠 피규어",
-    "captionCode": "EH-023"
+    "captionCode": "EH-023",
+    "shopEligible": true,
+    "shopStatus": "판매",
+    "size": "5cm×13cm×4cm",
+    "cataloguePage": 219
   },
   {
     "id": "goods-dy-006",
@@ -226,7 +263,11 @@
     "description": "귀여워서 갖게 된 키링. 마지막 사 용일은 23년 11월이며, 이후로 잊 혀지고 박물관에서 소장 후 나눔될 예정.",
     "materials": "카톡선물하기, 솜과 천, 핑크, 중",
     "catalogueTitle": "빤쮸토끼 키링",
-    "captionCode": "EJ-014"
+    "captionCode": "EJ-014",
+    "shopEligible": true,
+    "shopStatus": "나눔",
+    "size": "10.5cm×10cm×3cm",
+    "cataloguePage": 267
   },
   {
     "id": "goods-ej-005",
@@ -239,7 +280,11 @@
     "description": "선물 받아 갖게 된 게임용 장난감. 받 은 이후 사용한 적 없이 잊혀짐. 모름, 플라스틱, 형광 연두 그리고 오",
     "materials": "렌지, 특상",
     "catalogueTitle": "사람 끈끈이",
-    "captionCode": "EJ-005"
+    "captionCode": "EJ-005",
+    "shopEligible": true,
+    "shopStatus": "게임하거나 나눔",
+    "size": "5.7cm×12.5cm",
+    "cataloguePage": 291
   },
   {
     "id": "goods-sh-016",
@@ -252,7 +297,11 @@
     "description": "영화를 보고 특전으로 받게 된 소품. 마지막 사용일은 23년 3월이며, 이후로 잊혀짐.",
     "materials": "인계동 cgV, 종이, 파랑, 노랑",
     "catalogueTitle": "스즈메랑 의자",
-    "captionCode": "SH-016"
+    "captionCode": "SH-016",
+    "shopEligible": true,
+    "shopStatus": "고민 중",
+    "size": "12.5cm×17.5cm×0.5cm",
+    "cataloguePage": 251
   },
   {
     "id": "goods-dy-025",
@@ -265,7 +314,11 @@
     "description": "귀여워서 구매하게된 굿즈. 마지막 사용일은 25년도이며 이후로 잊혀지고 박물관에서 소장함.",
     "materials": "이벤트 카페, 종이, 흰색",
     "catalogueTitle": "스킵과 로퍼 굿즈",
-    "captionCode": "DY-025"
+    "captionCode": "DY-025",
+    "shopEligible": true,
+    "shopStatus": "나눔",
+    "size": "21.5cm×13cm",
+    "cataloguePage": 239
   },
   {
     "id": "goods-dy-020",
@@ -278,7 +331,11 @@
     "description": "나눔용 굿즈로 주문한 스티커. 마지막 사용일은 25년 7월이며, 이후로 잊혀지고 박물관에서 소장함.",
     "materials": "레드프린팅, 리무버블 스티커, 빨강",
     "catalogueTitle": "스티커",
-    "captionCode": "DY-020"
+    "captionCode": "DY-020",
+    "shopEligible": true,
+    "shopStatus": "나눔",
+    "size": "5cm×5cm",
+    "cataloguePage": 233
   },
   {
     "id": "goods-sh-001",
@@ -290,8 +347,12 @@
     "period": "2025.12.",
     "description": "방 꾸미기를 위해 구매하게 된 리본. 사용되지 않았으며, 이후로 잊혀지고 박물관에서 소장함.",
     "materials": "다이소, 폴리에스터, 레드",
-    "catalogueTitle": "심플리본",
-    "captionCode": "SH-001"
+    "catalogueTitle": "심플 리본",
+    "captionCode": "SH-001",
+    "shopEligible": true,
+    "shopStatus": "사용하거나 양도",
+    "size": "120cm×1.5cm",
+    "cataloguePage": 245
   },
   {
     "id": "goods-eh-022",
@@ -303,8 +364,12 @@
     "period": "2025.12.",
     "description": "데스크탑을 꾸미려고 구매하게 된 토너. 마지막 사용일은 26년 1월이며, 이후로 잊혀지고 박물관에서 소장함.",
     "materials": "샤로수길 소품샵, 실리콘, 베이지",
-    "catalogueTitle": "월레스와 그로밋 마그넷",
-    "captionCode": "EH-018"
+    "catalogueTitle": "윌레스와 그로밋 마그넷",
+    "captionCode": "EH-018",
+    "shopEligible": true,
+    "shopStatus": "판매",
+    "size": "3cm×6cm",
+    "cataloguePage": 215
   },
   {
     "id": "goods-sh-012",
@@ -317,7 +382,11 @@
     "description": "웃기게 생겨서 구매한 스탠드 마지막 사용일은 25년도이며, 이후로 잊혀지고 박물관에서 소장하게 됨",
     "materials": "성수 어딘가, 플라스틱, 핑크",
     "catalogueTitle": "이상하게 생긴 스탠드",
-    "captionCode": "SH-012"
+    "captionCode": "SH-012",
+    "shopEligible": true,
+    "shopStatus": "양도",
+    "size": "3.5cm×3.5cm×14cm",
+    "cataloguePage": 249
   },
   {
     "id": "goods-dy-010",
@@ -343,7 +412,11 @@
     "description": "선물받은 지브리 뱃지. 마지막 사용일은 23년 12월이며, 이후로 잊혀지고 박물관에서 소장하게 됨.",
     "materials": "도토리숲, 페브릭 및 금속, 파랑",
     "catalogueTitle": "지브리 뱃지",
-    "captionCode": "EH-020"
+    "captionCode": "EH-020",
+    "shopEligible": true,
+    "shopStatus": "판매",
+    "size": "5cm×5cm",
+    "cataloguePage": 217
   },
   {
     "id": "goods-ej-001",
@@ -356,7 +429,11 @@
     "description": "인형뽑기에서 뽑힐 것 같아서 뽑게 된 피규어. 마지막 사용일은 26년 여름이며, 이후로 잊혀짐. 용산 아이파크몰 오락실, 플라스틱 과 종이, 연두색 살색 그리고 빨간",
     "materials": "색 등, 상",
     "catalogueTitle": "짱구 쌀알 피규어",
-    "captionCode": "EJ-001"
+    "captionCode": "EJ-001",
+    "shopEligible": true,
+    "shopStatus": "나눔",
+    "size": "2.5cm×1.8cm×3.3cm",
+    "cataloguePage": 263
   },
   {
     "id": "goods-ej-002",
@@ -369,7 +446,11 @@
     "description": "가챠 중독으로 뽑게 된 미니가방. 마 지막 사용일은 25년 여름이며, 이후 로 잊혀지고 박물관에서 소장 후 나 눔 혹은 판매될 예정. 영등포 타임스퀘어 지하 가챠샵, 플",
     "materials": "라스틱, 초록색 빨간색 파란색, 특상",
     "catalogueTitle": "캐로캐로피 미니가방",
-    "captionCode": "EJ-002"
+    "captionCode": "EJ-002",
+    "shopEligible": true,
+    "shopStatus": "나눔 혹은 판매",
+    "size": "9.5cm×7.5cm",
+    "cataloguePage": 265
   },
   {
     "id": "goods-ej-016",
@@ -382,7 +463,11 @@
     "description": "키티가 나오길 바라며 가챠로 뽑게 된 키링. 뽑은 이후 사용 없이 잊혀짐.",
     "materials": "어딘가의 가챠샵, 플라스틱, 그린, 특상",
     "catalogueTitle": "캐로캐로피 키링",
-    "captionCode": "EJ-016"
+    "captionCode": "EJ-016",
+    "shopEligible": true,
+    "shopStatus": "나눔이나 판매",
+    "size": "14.7cm×15cm",
+    "cataloguePage": 271
   },
   {
     "id": "goods-ej-019",
@@ -422,7 +507,11 @@
     "materials": "",
     "catalogueTitle": "키링",
     "captionCode": "DY-024",
-    "duplicateDescriptionSuppressed": true
+    "duplicateDescriptionSuppressed": true,
+    "shopEligible": true,
+    "shopStatus": "나눔",
+    "size": "6cm×6cm×7cm",
+    "cataloguePage": 237
   },
   {
     "id": "goods-dy-008",
@@ -461,7 +550,11 @@
     "description": "선물받은 햄토리 피규어. 사용되지 않았으며, 이후로 잊혀지고 박물관에서 소장함.",
     "materials": "-, 플라스틱, 노랑",
     "catalogueTitle": "햄토리 피규어",
-    "captionCode": "EH-007"
+    "captionCode": "EH-007",
+    "shopEligible": true,
+    "shopStatus": "판매",
+    "size": "11cm×11cm×5.5cm",
+    "cataloguePage": 209
   },
   {
     "id": "grooming-sh-013",
@@ -474,7 +567,11 @@
     "description": "선물 받아 갖게 된 머리끈. 받은 이후 사용한 적 없이 잊혀졌으며, 박물관에서 소장 후 양도될 예정.",
     "materials": "선물받음, 천, 버건디",
     "catalogueTitle": "곱창 밴드",
-    "captionCode": "SH-013"
+    "captionCode": "SH-013",
+    "shopEligible": true,
+    "shopStatus": "양도",
+    "size": "8cm×8cm",
+    "cataloguePage": 125
   },
   {
     "id": "grooming-dy-001",
@@ -500,7 +597,11 @@
     "description": "사용하려고 구매하게된 매니큐어. 마지막 사용일은 26년 6월이며, 이후로 잊혀지고 박물관에서 소장하게 됨",
     "materials": "다이소, 플라스틱, 탁한 복숭아색",
     "catalogueTitle": "매니큐어",
-    "captionCode": "DY-014"
+    "captionCode": "DY-014",
+    "shopEligible": true,
+    "shopStatus": "나눔",
+    "size": "3.5cm×7.7cm",
+    "cataloguePage": 113
   },
   {
     "id": "grooming-ej-004",
@@ -525,8 +626,12 @@
     "period": "기억안남",
     "description": "머리를 예쁘게 올려보려고 구매하게 된 집게. 마지막 사용 시기는 기억나 지 않으며, 이후로 잊혀짐.",
     "materials": "소품샵, 플라스틱, 블랙, 특상",
-    "catalogueTitle": "머리집게",
-    "captionCode": "EJ-029"
+    "catalogueTitle": "머리 집게",
+    "captionCode": "EJ-029",
+    "shopEligible": true,
+    "shopStatus": "사용 혹은 나눔",
+    "size": "11cm×4cm",
+    "cataloguePage": 153
   },
   {
     "id": "grooming-sh-007",
@@ -564,8 +669,12 @@
     "period": "2025. 1.",
     "description": "사은품으로 받은 거울. 사용되지 않았으며, 이후로 잊혀지고 박물관에서 소장함.",
     "materials": "올리브영, 거울, 고무, 핑크",
-    "catalogueTitle": "빤쮸토끼 손거울",
-    "captionCode": "SH-002"
+    "catalogueTitle": "빤쥬토끼 손거울",
+    "captionCode": "SH-002",
+    "shopEligible": true,
+    "shopStatus": "양도",
+    "size": "8cm×8cm",
+    "cataloguePage": 117
   },
   {
     "id": "grooming-lj-005",
@@ -591,7 +700,11 @@
     "description": "언더 속눈썹이 길어 보이려고 구매하 게 된 속눈썹. 마지막 사용일은 26년 여름이며, 이후로 잊혀짐.",
     "materials": "쉬인, 플라스틱, 블랙, 상",
     "catalogueTitle": "언더 속눈썹",
-    "captionCode": "EJ-006"
+    "captionCode": "EJ-006",
+    "shopEligible": true,
+    "shopStatus": "나눔 혹은 판매",
+    "size": "10.8cm×16.3cm",
+    "cataloguePage": 139
   },
   {
     "id": "grooming-eh-008",
@@ -604,7 +717,11 @@
     "description": "선물받은 카밀 로션. 사용되지 않았 으며, 이후로 잊혀지고 박물관에서 소장함.",
     "materials": "Kamil, 플라스틱, 노랑",
     "catalogueTitle": "카밀 로션",
-    "captionCode": "EH-008"
+    "captionCode": "EH-008",
+    "shopEligible": true,
+    "shopStatus": "판매",
+    "size": "8.5cm×24cm",
+    "cataloguePage": 107
   },
   {
     "id": "grooming-eh-014",
@@ -617,7 +734,11 @@
     "description": "선물받은 카밀 핸드로션. 사용되지 않았으며, 이후로 잊혀지고 박물관에서 소장함.",
     "materials": "Kamill , 플라스틱, 노랑",
     "catalogueTitle": "카밀 핸드로션",
-    "captionCode": "EH-014"
+    "captionCode": "EH-014",
+    "shopEligible": true,
+    "shopStatus": "판매",
+    "size": "2.5cm×5cm",
+    "cataloguePage": 109
   },
   {
     "id": "grooming-ej-010",
@@ -642,8 +763,12 @@
     "period": "24. 1.",
     "description": "토너를 소분하려고 구매한 스프레이. 사용되지 않았으며, 이후로 잊혀지고 박물관에서 소장함.",
     "materials": "다이소, 플라스틱, 투명",
-    "catalogueTitle": "키드몬 리필 스프레이",
-    "captionCode": "SH-003"
+    "catalogueTitle": "키드몬리필스프레이(80ml)",
+    "captionCode": "SH-003",
+    "shopEligible": true,
+    "shopStatus": "양도",
+    "size": "4cm×12.7cm",
+    "cataloguePage": 119
   },
   {
     "id": "grooming-eh-006",
@@ -669,7 +794,11 @@
     "description": "에버랜드에 놀러 가서 충동구매하게 된 머리장식. 마지막 사용일은 몇 년 전이며, 이후로 잊혀지고 박물관에서 소장 후 폐기 혹은 나눔될 예정.",
     "materials": "에버랜드, 폴리에스터 원단, 블랙, 중",
     "catalogueTitle": "팬더 머리핀",
-    "captionCode": "EJ-007"
+    "captionCode": "EJ-007",
+    "shopEligible": true,
+    "shopStatus": "폐기 혹은 나눔 혹은 나중에 쓰기",
+    "size": "1.3cm×6cm",
+    "cataloguePage": 141
   },
   {
     "id": "grooming-sh-026",
@@ -682,7 +811,11 @@
     "description": "향수가 없어서 사고 싶어 구매하게 된 향수. 마지막 사용일은 25년도이며, 이후로 잊혀지고 박물관에서 소장하게 됨.",
     "materials": "홍대, 액체, 투명",
     "catalogueTitle": "향수",
-    "captionCode": "SH-026"
+    "captionCode": "SH-026",
+    "shopEligible": true,
+    "shopStatus": "고민 중",
+    "size": "4cm×2.5cm",
+    "cataloguePage": 127
   },
   {
     "id": "grooming-ej-023",
@@ -695,7 +828,11 @@
     "description": "머리가 자꾸 흘러내려서 구매하게 된 고정 시트. 구매 후 사용한 적 없이 잊혀짐.",
     "materials": "다이소, 플라스틱, 블랙, 특상",
     "catalogueTitle": "헤어 고정 시트",
-    "captionCode": "EJ-023"
+    "captionCode": "EJ-023",
+    "shopEligible": true,
+    "shopStatus": "나눔",
+    "size": "9cm×6cm",
+    "cataloguePage": 151
   },
   {
     "id": "grooming-sh-008",
@@ -734,8 +871,12 @@
     "period": "2025년",
     "description": "큰 사이즈의 헤어집게가 필요하고 여러 개 구매 시 만 원이라 고르게 된 헤어집게. 마지막 사용일은 26년 7월이며, 손이 안 가 잊혀짐.",
     "materials": "강남역 지하상가, 플라스틱, 버건디",
-    "catalogueTitle": "헤어집게",
-    "captionCode": "LJ-017"
+    "catalogueTitle": "헤어 집게",
+    "captionCode": "LJ-017",
+    "shopEligible": true,
+    "shopStatus": "판매",
+    "size": "13cm×5.5cm",
+    "cataloguePage": 133
   },
   {
     "id": "grooming-lj-026",
@@ -773,8 +914,12 @@
     "period": "2026.04.",
     "description": "전시가 좋아서 구매하게 된 도록 사용되지 않았으며, 이후로 잊혀지고 박물관에서 소장함",
     "materials": "경남도립미술관, 종이, 그레이",
-    "catalogueTitle": "On life",
-    "captionCode": "EH-030"
+    "catalogueTitle": "On Life",
+    "captionCode": "EH-030",
+    "shopEligible": true,
+    "shopStatus": "판매",
+    "size": "17.2cm×23.7cm",
+    "cataloguePage": 73
   },
   {
     "id": "stationery-ej-025",
@@ -787,7 +932,11 @@
     "description": "귀여워서 뽑게 된 종이 집게. 마지막 사용 시기는 기억나지 않으며, 이후 로 잊혀지고 박물관에서 소장 후 나 눔될 예정.",
     "materials": "일본 가챠샵, 플라스틱, 화이트, 보통",
     "catalogueTitle": "강아지 집게",
-    "captionCode": "EJ-025"
+    "captionCode": "EJ-025",
+    "shopEligible": true,
+    "shopStatus": "나눔",
+    "size": "4.5cm×3.5cm",
+    "cataloguePage": 65
   },
   {
     "id": "stationery-lj-016",
@@ -829,7 +978,11 @@
     "description": "코로나 격리로 구매하게 된 다이어리. 마지막 사용일은 23년 5월이며, 이후로 잊혀지고 박물관에서 소장함",
     "materials": "인터넷, 종이, 파랑, 검정, 화이트",
     "catalogueTitle": "다이어리",
-    "captionCode": "EH-021"
+    "captionCode": "EH-021",
+    "shopEligible": true,
+    "shopStatus": "나눔",
+    "size": "10cm×14cm",
+    "cataloguePage": 21
   },
   {
     "id": "stationery-lj-030",
@@ -855,7 +1008,11 @@
     "description": "동생이 알리에서 구매한 컬러 클립. 쓰지 않고 잊혀졌다가 박물관에서 소장 후 기부 또는 판매될 예정.",
     "materials": "쇠, 핑크, 민트, 보라",
     "catalogueTitle": "대용량 클립",
-    "captionCode": "LJ-013"
+    "captionCode": "LJ-013",
+    "shopEligible": true,
+    "shopStatus": "기부 또는 판매",
+    "size": "9.5cm×6cm",
+    "cataloguePage": 49
   },
   {
     "id": "stationery-dy-022",
@@ -868,7 +1025,11 @@
     "description": "작아서 구매하게 된 책. 마지막 사용일은 25년 12월이며, 이후로 잊혀지고 박물관에서 소장함.",
     "materials": "교보문고, 종이, 흰색",
     "catalogueTitle": "데미안",
-    "captionCode": "DY-022"
+    "captionCode": "DY-022",
+    "shopEligible": true,
+    "shopStatus": "판매",
+    "size": "10.1cm×12.5cm",
+    "cataloguePage": 87
   },
   {
     "id": "stationery-ej-015",
@@ -880,8 +1041,12 @@
     "period": "2026.10.",
     "description": "엄마가 받아오셔서 갖게 된 책. 받 은 이후 읽지 않은 채 잊혀졌으며, 박물관에서 소장 후 읽어보거나 판 매될 예정.",
     "materials": "밀리의서재, 종이, 옐로우, 특상",
-    "catalogueTitle": "독서라는 사건 책",
-    "captionCode": "EJ-015"
+    "catalogueTitle": "독서라는 사건",
+    "captionCode": "EJ-015",
+    "shopEligible": true,
+    "shopStatus": "읽어보던가 판매",
+    "size": "12.7cm×22cm",
+    "cataloguePage": 97
   },
   {
     "id": "stationery-sh-006",
@@ -906,8 +1071,12 @@
     "period": "2024.1.",
     "description": "다른 책을 샀는데 딸려온 책. 마지막 사용일은 24년 1월이며, 이후로 잊혀지고 박물관에서 소장하게 됨.",
     "materials": "교보문고, 종이, 다홍색",
-    "catalogueTitle": "레퓨테이션",
-    "captionCode": "DY-018"
+    "catalogueTitle": "리퓨테이션",
+    "captionCode": "DY-018",
+    "shopEligible": true,
+    "shopStatus": "나눔",
+    "size": "10.9cm×16.5cm",
+    "cataloguePage": 83
   },
   {
     "id": "stationery-dy-017",
@@ -919,8 +1088,12 @@
     "period": "2024. 1.",
     "description": "다른 책을 샀는데 딸려온 매거진. 마지막 사용일은 24년 1월이며, 이후로 잊혀지고 박물관에서 소장하게 됨",
     "materials": "교보문고, 종이, 주황색",
-    "catalogueTitle": "매거진 흄세 시즌6",
-    "captionCode": "DY-017"
+    "catalogueTitle": "매거진 흄세 시즌 6",
+    "captionCode": "DY-017",
+    "shopEligible": true,
+    "shopStatus": "나눔",
+    "size": "11.1cm×18cm",
+    "cataloguePage": 81
   },
   {
     "id": "stationery-eh-026",
@@ -958,8 +1131,12 @@
     "period": "2022. 2.",
     "description": "표지가 예뻐서 구매하게 된 책 마지막 사용일은 22년 2월이며, 이후로 잊혀지고 박물관에서소장함.",
     "materials": "교보문고, 종이, 흰색 등",
-    "catalogueTitle": "므레모사",
-    "captionCode": "EH-022"
+    "catalogueTitle": "므레모사 책",
+    "captionCode": "EH-022",
+    "shopEligible": true,
+    "shopStatus": "판매",
+    "size": "11cm×19cm",
+    "cataloguePage": 69
   },
   {
     "id": "stationery-sh-017",
@@ -1024,7 +1201,11 @@
     "description": "과제 때 임시고정용으로 필요해서 구매하게 된 접착제. 마지막 사용일은 25년 8월 이전.",
     "materials": "쿠팡, 플라스틱, 금속, 검정",
     "catalogueTitle": "스프레이 접착제",
-    "captionCode": "LJ-022"
+    "captionCode": "LJ-022",
+    "shopEligible": true,
+    "shopStatus": "판매",
+    "size": "6.8cm×20.2cm",
+    "cataloguePage": 53
   },
   {
     "id": "stationery-lj-029",
@@ -1049,8 +1230,12 @@
     "period": "2023.11.",
     "description": "영어 공부하려고 구매하게 된 책 마지막 사용일은 23년 12월이며, 이후로 잊혀지고 박물관에서소장함.",
     "materials": "교보문고, 종이, 핑크",
-    "catalogueTitle": "아몬드 영문번역판",
-    "captionCode": "DY-016"
+    "catalogueTitle": "아몬드 영문판",
+    "captionCode": "DY-016",
+    "shopEligible": true,
+    "shopStatus": "나눔 혹은 보관",
+    "size": "14.2cm×20.1cm",
+    "cataloguePage": 79
   },
   {
     "id": "stationery-lj-002",
@@ -1092,7 +1277,11 @@
     "description": "기초디자인 수업재료로 구매하게 된 조각도. 마지막 사용일은 25년 7월이며, 이후로 잊혀지고 박물관에서 소장하게 됨.",
     "materials": "알파, 금속 및 목재, 검정, 갈색",
     "catalogueTitle": "조각도",
-    "captionCode": "EH-019"
+    "captionCode": "EH-019",
+    "shopEligible": true,
+    "shopStatus": "나눔",
+    "size": "6.8cm×12.7cm",
+    "cataloguePage": 19
   },
   {
     "id": "stationery-sh-027",
@@ -1105,7 +1294,11 @@
     "description": "극장판을 보고 감명받아 구매하게 된 만화책. 마지막 사용일은 23년도 이전이며, 이후로 잊혀지고 박물관에서 소장하게 됨.",
     "materials": "기억 안 남, 종이, 흰 색",
     "catalogueTitle": "주술회전 만화책",
-    "captionCode": "SH-027"
+    "captionCode": "SH-027",
+    "shopEligible": true,
+    "shopStatus": "고민 중",
+    "size": "13mcm×18.7cm",
+    "cataloguePage": 95
   },
   {
     "id": "stationery-eh-011",
@@ -1118,7 +1311,11 @@
     "description": "책이 좋아서 구매하게 된 책갈피. 사 용되지 않았으며, 이후로 잊혀지고 박물관에서 소장함.",
     "materials": "- , 아크릴, 투명",
     "catalogueTitle": "책갈피",
-    "captionCode": "EH-011"
+    "captionCode": "EH-011",
+    "shopEligible": true,
+    "shopStatus": "판매",
+    "size": "7.5cm×3.2cm",
+    "cataloguePage": 17
   },
   {
     "id": "stationery-dy-012",
@@ -1131,7 +1328,11 @@
     "description": "표지가 예뻐서 구매하게 된 책 마지막 사용일은 25년이며, 이후로 잊혀지고 박물관에서 소장함.",
     "materials": "교보문고, 종이, 분홍색",
     "catalogueTitle": "청혼",
-    "captionCode": "DY-012"
+    "captionCode": "DY-012",
+    "shopEligible": true,
+    "shopStatus": "판매",
+    "size": "13.1cm×19.5cm",
+    "cataloguePage": 77
   },
   {
     "id": "stationery-lj-001",
@@ -1170,7 +1371,11 @@
     "description": "링제본을 위해 구매한 펀치기. 마지막 사용일은 25년 9월이며, 이후로 잊혀지고 박물관에서 소장함.",
     "materials": "알파, 메탈, 블루, 블랙",
     "catalogueTitle": "펀치기",
-    "captionCode": "EH-027"
+    "captionCode": "EH-027",
+    "shopEligible": true,
+    "shopStatus": "판매",
+    "size": "4cm×4.5cm",
+    "cataloguePage": 25
   },
   {
     "id": "stationery-lj-006",
@@ -1195,8 +1400,12 @@
     "period": "기억안남",
     "description": "귀여워서 뽑게 된 마스킹테이프. 마지막 사용 시기는 기억나지 않으 며, 이후로 잊혀짐.",
     "materials": "일본 가챠샵, 종이, 레드, 특상",
-    "catalogueTitle": "피노마스킹테이프",
-    "captionCode": "EJ-028"
+    "catalogueTitle": "피노마스 마스킹테이프",
+    "captionCode": "EJ-028",
+    "shopEligible": true,
+    "shopStatus": "나눔",
+    "size": "4cm×4cm",
+    "cataloguePage": 67
   },
   {
     "id": "stationery-ej-003",
@@ -1209,7 +1418,11 @@
     "description": "인터넷 쇼핑몰에서 사은품으로 받 게 된 볼펜. 받은 이후 사용한 적 없 이 잊혀졌으며, 박물관에서 소장 후 나눔될 예정.",
     "materials": "인터넷 쇼핑몰, 플라스틱, 핑크, 상",
     "catalogueTitle": "핑크 리본 볼펜",
-    "captionCode": "EJ-003"
+    "captionCode": "EJ-003",
+    "shopEligible": true,
+    "shopStatus": "나눔",
+    "size": "5.5cm×21.5cm",
+    "cataloguePage": 61
   },
   {
     "id": "wearables-sh-004",
@@ -1235,7 +1448,11 @@
     "description": "선물 받아 갖게 된 모자. 받은 이후 사용한 적 없이 잊혀졌으며, 박물관 에서 소장 후 판매될 예정.",
     "materials": "선물받음, 천, 블랙, 특상",
     "catalogueTitle": "검정색 볼캡",
-    "captionCode": "EJ-011"
+    "captionCode": "EJ-011",
+    "shopEligible": true,
+    "shopStatus": "판매",
+    "size": "19cm×30cm",
+    "cataloguePage": 203
   },
   {
     "id": "wearables-dy-015",
@@ -1261,7 +1478,11 @@
     "description": "동생이 구매했다가 넘겨받아 갖게 된 상의. 마지막 사용일은 26년 4월이며, 연령대가 맞지 않아 잊혀짐.",
     "materials": "아크릴, 아이보리에 곰 패턴",
     "catalogueTitle": "니트",
-    "captionCode": "LJ-010"
+    "captionCode": "LJ-010",
+    "shopEligible": true,
+    "shopStatus": "판매",
+    "size": "54cm×54cm",
+    "cataloguePage": 187
   },
   {
     "id": "wearables-lj-021",
@@ -1274,7 +1495,11 @@
     "description": "유행하던 시기 코스에서 단정하고 둥근 카라가 마음에 들어 구매하게 된 셔츠. 마지막 사용일은 19년 이전이며, 이후로 잊혀짐. 뮌스터 코스매장, 면, 화이트, 블루 스트라이프",
     "materials": "",
     "catalogueTitle": "페이크 셔츠",
-    "captionCode": "LJ-021"
+    "captionCode": "LJ-021",
+    "shopEligible": true,
+    "shopStatus": "판매",
+    "size": "30cm×40cm",
+    "cataloguePage": 193
   },
   {
     "id": "wearables-lj-027",
@@ -1287,7 +1512,11 @@
     "description": "버킷햇 형태의 모자를 사고 싶어서 구매하게 된 모자. 쓰지 않고 잊혀졌다가 박물관에서 소장 후 판매될 예정.",
     "materials": "청, 청",
     "catalogueTitle": "모자",
-    "captionCode": "LJ-027"
+    "captionCode": "LJ-027",
+    "shopEligible": true,
+    "shopStatus": "판매",
+    "size": "26cm×26cm×12cm",
+    "cataloguePage": 201
   },
   {
     "id": "wearables-lj-019",
@@ -1300,7 +1529,11 @@
     "description": "가족이 본인 것을 구매하면서 같이 사주어 갖게 된 목도리 마지막 사용일은 23년 이전이며, 부피가 커서 손이 안 가 잊혀졌고 박물관에서 소장 후 판매될 예정.",
     "materials": "받음, 면, 머스타드",
     "catalogueTitle": "목도리",
-    "captionCode": "LJ-019"
+    "captionCode": "LJ-019",
+    "shopEligible": true,
+    "shopStatus": "판매",
+    "size": "240cm×39cm×0.8cm",
+    "cataloguePage": 189
   },
   {
     "id": "wearables-sh-028",
@@ -1312,8 +1545,12 @@
     "period": "23년도 이전",
     "description": "선물 받아 갖게 된 수면 양말. 마지막 사용일은 23년도 이전이며, 이후로 잊혀짐.",
     "materials": "선물 받음, 극세사, 갈색",
-    "catalogueTitle": "수면 양말",
-    "captionCode": "SH-028"
+    "catalogueTitle": "수면양말",
+    "captionCode": "SH-028",
+    "shopEligible": true,
+    "shopStatus": "고민 중",
+    "size": "23cm×43cm",
+    "cataloguePage": 179
   },
   {
     "id": "wearables-dy-027",
@@ -1325,8 +1562,12 @@
     "period": "2026. 2.",
     "description": "귀여워서 구매하게된 케이스. 마지 막 사용일은 26년 2월이며, 이후로 잊혀지고 박물관에서 소장함.",
     "materials": "테무, 실리콘, 은색",
-    "catalogueTitle": "아이폰 15 케이스",
-    "captionCode": "DY-027"
+    "catalogueTitle": "아이폰 15폰케이스",
+    "captionCode": "DY-027",
+    "shopEligible": true,
+    "shopStatus": "나눔",
+    "size": "7.2cm×14.8cm",
+    "cataloguePage": 173
   },
   {
     "id": "wearables-lj-009",
@@ -1339,7 +1580,11 @@
     "description": "겉옷이 필요했고 한창 유행하던 시기에 구매하게 된 자켓. 마지막 사용일은 26년 4월이며, 이후로 잊혀지고 박물관에서 소장 후 판매될 예정.",
     "materials": "뮌스터 타미힐피거 매장, 면, 카키색",
     "catalogueTitle": "야상",
-    "captionCode": "LJ-009"
+    "captionCode": "LJ-009",
+    "shopEligible": true,
+    "shopStatus": "판매",
+    "size": "45cm×72cm",
+    "cataloguePage": 183
   },
   {
     "id": "wearables-dy-005",
@@ -1365,7 +1610,11 @@
     "description": "비 오는 날 얻게 되어 누군가 필요할 때 쓰도록 사물함에 두었던 우산. 마지막 사용일은 26년 9월이며, 이후로 잊혀짐. 학교에서 주움, 폴리아미드, 쇠,",
     "materials": "플라스틱, 화이트, 보라",
     "catalogueTitle": "우산",
-    "captionCode": "LJ-007"
+    "captionCode": "LJ-007",
+    "shopEligible": true,
+    "shopStatus": "나눔",
+    "size": "5cm×24cm",
+    "cataloguePage": 181
   },
   {
     "id": "wearables-eh-002",
@@ -1378,7 +1627,11 @@
     "description": "선물받은 운동화. 마지막 사용일은 24년 겨울이며 이후로 잊혀지고 박물관에서 소장함.",
     "materials": "KREAM, 갑피, 레드, 화이트",
     "catalogueTitle": "운동화",
-    "captionCode": "EH-002"
+    "captionCode": "EH-002",
+    "shopEligible": true,
+    "shopStatus": "판매",
+    "size": "250mm",
+    "cataloguePage": 159
   },
   {
     "id": "wearables-dy-011",
@@ -1404,7 +1657,11 @@
     "description": "컬러감이 예뻐서 구매하게 된 레이어드형 원피스. 마지막 사용일은 24년 이전이며, 이후로 잊혀지고 박물관에서 소장 후 판매될 예정.",
     "materials": "안산 고잔동 개인옷가게,",
     "catalogueTitle": "원피스",
-    "captionCode": "LJ-020"
+    "captionCode": "LJ-020",
+    "shopEligible": true,
+    "shopStatus": "판매",
+    "size": "40cm×98cm",
+    "cataloguePage": 191
   },
   {
     "id": "wearables-sh-024",
@@ -1430,7 +1687,11 @@
     "description": "한창 조끼에 꽂혀 있을 시기에 구매하게 된 조끼. 입지 않고 잊혀졌다가 박물관에서 소장 후 판매될 예정.",
     "materials": "면, 아이보리에 패턴",
     "catalogueTitle": "조끼",
-    "captionCode": "LJ-025"
+    "captionCode": "LJ-025",
+    "shopEligible": true,
+    "shopStatus": "판매",
+    "size": "46cm×50cm",
+    "cataloguePage": 197
   },
   {
     "id": "wearables-lj-023",
@@ -1456,7 +1717,11 @@
     "description": "선물 받아 갖게 된 모자. 받은 이후 사용한 적 없이 잊혀졌으며, 박물관 에서 소장 후 판매될 예정.",
     "materials": "선물받음, 천, 그린, 특상",
     "catalogueTitle": "초록색 볼캡",
-    "captionCode": "EJ-012"
+    "captionCode": "EJ-012",
+    "shopEligible": true,
+    "shopStatus": "판매",
+    "size": "19cm×30cm",
+    "cataloguePage": 205
   },
   {
     "id": "wearables-eh-016",
@@ -1481,8 +1746,12 @@
     "period": "2025년쯤",
     "description": "올리브영에서 사은품으로 준다고 해서 받게 된 장바구니. 마지막 사 용일은 25년 여름이며, 이후로 잊 혀지고 박물관에서 소장 후 사용 혹은 판매될 예정.",
     "materials": "올리브영, 천, 블루, 상",
-    "catalogueTitle": "파워퍼프걸장바구니",
-    "captionCode": "EJ-013"
+    "catalogueTitle": "파워퍼프걸 장바구니",
+    "captionCode": "EJ-013",
+    "shopEligible": true,
+    "shopStatus": "사용 혹은 판매",
+    "size": "14.7cm×15cm",
+    "cataloguePage": 207
   },
   {
     "id": "wearables-eh-024",
@@ -1495,7 +1764,11 @@
     "description": "컨셉이 좋아서 구매하게 된 펜던트. 마지막 사용일은 22년 10월이며, 이후로 잊혀지고 박물관에서 소장하게 됨",
     "materials": "실수로 들어간 웹사이트, 메탈, 실버",
     "catalogueTitle": "펜던트",
-    "captionCode": "EH-024"
+    "captionCode": "EH-024",
+    "shopEligible": true,
+    "shopStatus": "판매",
+    "size": "4cm×35cm",
+    "cataloguePage": 163
   },
   {
     "id": "electronics-sh-020",
@@ -1516,7 +1789,12 @@
     "name": "고속 충전기",
     "category": "전자기기•생활주방물품류",
     "front": "assets/archive/electronics/LJ-015-front.jpg",
-    "back": "assets/archive/electronics/LJ-015-back.jpg"
+    "back": "assets/archive/electronics/LJ-015-back.jpg",
+    "shopEligible": true,
+    "shopStatus": "기부",
+    "catalogueTitle": "고속 충전기",
+    "size": "4.1cm×2.9cm×8cm",
+    "cataloguePage": 311
   },
   {
     "id": "electronics-lj-004",
@@ -1537,7 +1815,12 @@
     "name": "라이트",
     "category": "전자기기•생활주방물품류",
     "front": "assets/archive/electronics/LJ-011-front.jpg",
-    "back": "assets/archive/electronics/LJ-011-back.jpg"
+    "back": "assets/archive/electronics/LJ-011-back.jpg",
+    "shopEligible": true,
+    "shopStatus": "판매",
+    "catalogueTitle": "라이트",
+    "size": "25.5cm×15cm×53cm",
+    "cataloguePage": 309
   },
   {
     "id": "electronics-dy-028",
@@ -1549,8 +1832,12 @@
     "period": "2025",
     "description": "귀여워서 구매하게 된 케이블. 마지 막 사용일은 25년도이며, 이후로 잊 혀지고 박물관에서 소장함",
     "materials": "쿠팡, 실리콘, 빨강",
-    "catalogueTitle": "미키마우스 충전 케이블",
-    "captionCode": "DY-028"
+    "catalogueTitle": "미키마우스 충전케이블",
+    "captionCode": "DY-028",
+    "shopEligible": true,
+    "shopStatus": "나눔",
+    "size": "2.5cm×90cm",
+    "cataloguePage": 301
   },
   {
     "id": "electronics-ej-022",
@@ -1576,7 +1863,11 @@
     "description": "기념일을 맞아 구매하게 된 숫자초. 숫자를 잘못 사서 사용한 적 없이 잊 혀졌으며, 박물관에서 소장 후 나눔 혹은 사용될 예정.",
     "materials": "네이버, 플라스틱, 실버, 특상",
     "catalogueTitle": "숫자초",
-    "captionCode": "EJ-008"
+    "captionCode": "EJ-008",
+    "shopEligible": true,
+    "shopStatus": "나눔 혹은 사용",
+    "size": "5.8cm×16.5cm",
+    "cataloguePage": 363
   },
   {
     "id": "electronics-eh-025",
@@ -1589,7 +1880,11 @@
     "description": "향이 좋아서 구매하게 된 섬유탈취제. 마지막 사용일은 24년 5월이며, 이후로 잊혀지고 박물관에서 소장함.",
     "materials": "올리브영, 정제수, 플라스틱, 파랑",
     "catalogueTitle": "스너글 섬유탈취제",
-    "captionCode": "EH-025"
+    "captionCode": "EH-025",
+    "shopEligible": true,
+    "shopStatus": "판매",
+    "size": "4.5cm×4.5cm×9cm",
+    "cataloguePage": 337
   },
   {
     "id": "electronics-eh-001",
@@ -1615,7 +1910,11 @@
     "description": "엄마에게 선물받은 스톱워치. 마지막 사용일은 20년도 이며, 이후로 잊혀지고 박물관에서 소장하게 됨.",
     "materials": "다이소, 플라스틱, 회색",
     "catalogueTitle": "스톱워치",
-    "captionCode": "SH-011"
+    "captionCode": "SH-011",
+    "shopEligible": true,
+    "shopStatus": "양도",
+    "size": "8.5cm×2cm×8.5cm",
+    "cataloguePage": 305
   },
   {
     "id": "electronics-sh-005",
@@ -1662,7 +1961,12 @@
     "name": "애니클린액",
     "category": "전자기기•생활주방물품류",
     "front": "assets/archive/electronics/LJ-018-front.jpg",
-    "back": "assets/archive/electronics/LJ-018-back.jpg"
+    "back": "assets/archive/electronics/LJ-018-back.jpg",
+    "shopEligible": true,
+    "shopStatus": "기부 또는 판매",
+    "catalogueTitle": "애니클린액",
+    "size": "3.5cm×10cm",
+    "cataloguePage": 365
   },
   {
     "id": "electronics-lj-012",
@@ -1674,8 +1978,12 @@
     "period": "2024",
     "description": "동생이 자취를 위해 구매했던 에어프라이어. 거의 쓰지 않은 채 잊혀짐. 플라스틱, 메탈, 검은색 0.-015 고속 충전기 (2026) 우연히 얻게 된 충전기. 얻은 이후 사용한 적 없이 잊혀졌으며, 박물관에서 소장 후 기부될 예정.",
     "materials": "받음, 플라스틱 및 금속, 화이트",
-    "catalogueTitle": "에어프라이어",
-    "captionCode": "LJ-012"
+    "catalogueTitle": "에어 후라이기",
+    "captionCode": "LJ-012",
+    "shopEligible": true,
+    "shopStatus": "판매",
+    "size": "도록에 크기 정보 없음",
+    "cataloguePage": 357
   },
   {
     "id": "electronics-ej-026",
@@ -1688,7 +1996,11 @@
     "description": "마들렌을 포장하려고 구매하게 된 도 시락 통. 마지막 사용일은 25년 12월 이며, 이후로 잊혀짐 다이소, 플라스틱, 핑크 화이트, 특상",
     "materials": "",
     "catalogueTitle": "일회용 도시락 통",
-    "captionCode": "EJ-026"
+    "captionCode": "EJ-026",
+    "shopEligible": true,
+    "shopStatus": "사용 혹은 나눔",
+    "size": "11cm×17.5cm×4.5cm",
+    "cataloguePage": 367
   },
   {
     "id": "electronics-sh-030",
@@ -1714,7 +2026,11 @@
     "description": "수납을 잘하고 싶어서 구매하게 된 집게. 사용되지 않았으며, 이후로 잊혀지고 박물관에서 소장함.",
     "materials": "다이소, 스텐, 회색",
     "catalogueTitle": "집게",
-    "captionCode": "EH-013"
+    "captionCode": "EH-013",
+    "shopEligible": true,
+    "shopStatus": "판매",
+    "size": "11cm×2cm×4cm",
+    "cataloguePage": 331
   },
   {
     "id": "electronics-eh-017",
@@ -1740,7 +2056,11 @@
     "description": "구매한 기억조차 나지 않는 초. 절반가량 쓴 뒤 잊혀졌다가 박물관에서 소장 후 기부 또는 판매될 예정.",
     "materials": "금속, 왁스, 금색, 기하학 패턴, 중하",
     "catalogueTitle": "초",
-    "captionCode": "LJ-028"
+    "captionCode": "LJ-028",
+    "shopEligible": true,
+    "shopStatus": "기부 또는 판매",
+    "size": "7.5cm×7.5cm×3.cm",
+    "cataloguePage": 361
   },
   {
     "id": "electronics-ej-027",
@@ -1766,7 +2086,11 @@
     "description": "당시 필요해서 구매하게 된 어댑터. 마지막 사용일은 24년이며, 이후로 잊혀지고 박물관에서 소장함.",
     "materials": "쿠팡, 플라스틱, 흰색",
     "catalogueTitle": "충전 어댑터",
-    "captionCode": "DY-029"
+    "captionCode": "DY-029",
+    "shopEligible": true,
+    "shopStatus": "나눔",
+    "size": "4.5cm×8cm×2.5cm",
+    "cataloguePage": 303
   },
   {
     "id": "electronics-ej-015",
@@ -1778,8 +2102,12 @@
     "period": "기억안남",
     "description": "충전 기기에 딸려와 갖게 된 케이블 선. 받은 이후 사용한 적 없이 잊혀졌 으며, 박물관에서 소장 후 사용 혹은 나눔될 예정.",
     "materials": "모름, 고무, 옐로우, 상",
-    "catalogueTitle": "충전캐이블선",
-    "captionCode": "EJ-021"
+    "catalogueTitle": "충전 케이블 선",
+    "captionCode": "EJ-021",
+    "shopEligible": true,
+    "shopStatus": "사용 혹은 나눔",
+    "size": "1.3cm×32cm",
+    "cataloguePage": 315
   },
   {
     "id": "electronics-ej-024",
@@ -1791,8 +2119,12 @@
     "period": "기억안남",
     "description": "충전 선을 보호하려고 뽑게 된 보호 캡. 마지막 사용 시기는 기억나지 않 으며, 이후로 잊혀짐.",
     "materials": "가챠샵, 플라스틱, 화이트, 보통",
-    "catalogueTitle": "충전캐이블보호캡",
-    "captionCode": "EJ-024"
+    "catalogueTitle": "충전기 보호캡",
+    "captionCode": "EJ-024",
+    "shopEligible": true,
+    "shopStatus": "사용 혹은 나눔",
+    "size": "1.7cm×1.7cm×1.9cm",
+    "cataloguePage": 319
   },
   {
     "id": "electronics-eh-015",
@@ -1805,7 +2137,11 @@
     "description": "청소를 위해 구매하게 된 친환경 수세미. 사용되지 않았으며, 이후로 잊혀지고 박물관에서 소장함.",
     "materials": "- , 셀룰로스 스펀지, 노랑",
     "catalogueTitle": "친환경 수세미",
-    "captionCode": "EH-015"
+    "captionCode": "EH-015",
+    "shopEligible": true,
+    "shopStatus": "판매",
+    "size": "11cm×7cm×1.5cm",
+    "cataloguePage": 333
   },
   {
     "id": "electronics-eh-012",
@@ -1818,7 +2154,11 @@
     "description": "부드러워 보여서 구매하게 된 컵 받 침. 사용되지 않았으며, 이후로 잊혀 지고 박물관에서 소장함.",
     "materials": "타올군, 페브릭, 파랑",
     "catalogueTitle": "컵받침",
-    "captionCode": "EH-012"
+    "captionCode": "EH-012",
+    "shopEligible": true,
+    "shopStatus": "판매",
+    "size": "10.3cm×10.3cm",
+    "cataloguePage": 329
   },
   {
     "id": "electronics-dy-002",
@@ -1844,7 +2184,11 @@
     "description": "타건감이 좋아서 구매하게 된 키보 드. 마지막 사용일은 25년도이며, 이 후로 잊혀지고 박물관에서 소장함.",
     "materials": "앱코, 플라스틱, 하늘색, 흰색",
     "catalogueTitle": "키보드",
-    "captionCode": "EH-010"
+    "captionCode": "EH-010",
+    "shopEligible": true,
+    "shopStatus": "판매",
+    "size": "45cm×14cm×3cm",
+    "cataloguePage": 295
   },
   {
     "id": "electronics-eh-005",
@@ -1857,7 +2201,11 @@
     "description": "패턴이 귀여워서 구매하게 된 토너. 마지막 사용일은 26년 8월이며, 이후로 잊혀지고 박물관에서 소장함",
     "materials": "IKEA, 페브릭, 블랙, 화이트",
     "catalogueTitle": "테이블 매트",
-    "captionCode": "EH-005"
+    "captionCode": "EH-005",
+    "shopEligible": true,
+    "shopStatus": "판매",
+    "size": "82cm×50cm",
+    "cataloguePage": 325
   },
   {
     "id": "electronics-eh-029",
@@ -1896,6 +2244,27 @@
     "description": "흉터가 심해서 구매하게 된 연고. 구매 후 사용한 적 없이 잊혀졌으며, 박물관에서 소장하게 됨.",
     "materials": "약국, 액체, 금색",
     "catalogueTitle": "흉터 연고",
-    "captionCode": "SH-029"
+    "captionCode": "SH-029",
+    "shopEligible": true,
+    "shopStatus": "고민 중",
+    "size": "3.6cm×2.7cm×13cm",
+    "cataloguePage": 349
+  },
+  {
+    "id": "goods-ej-030",
+    "code": "EJ-030",
+    "name": "햄토리키링",
+    "category": "굿즈•장식품•취미류",
+    "front": "assets/archive/goods/EJ-030-front.png",
+    "back": "assets/archive/goods/EJ-030-back.png",
+    "period": "기억안남",
+    "description": "랜덤 뽑기에 빠져 뽑게 된 장식용 키링. 뽑은 이후 사용한 적 없이 잊혀짐.",
+    "materials": "소품샵, 플라스틱, 화이트, 상",
+    "catalogueTitle": "햄토리키링",
+    "captionCode": "EJ-030",
+    "shopEligible": true,
+    "shopStatus": "나눔",
+    "size": "2.7cm×4cm",
+    "cataloguePage": 293
   }
 ]
