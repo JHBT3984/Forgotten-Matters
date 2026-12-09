@@ -1,5 +1,15 @@
 const archiveItems = window.archiveWorks || [];
 const shopItems = archiveItems.filter((item) => item.shopEligible);
+const ownerEmails = {
+  DY: "minday050503@gmail.com",
+  LJ: "lazyylim@gmail.com",
+  EJ: "ej7021@naver.com",
+  EH: "dmsgn0127@icloud.com",
+  SH: "tjgusqkr2021@gmail.com"
+};
+function ownerEmailForItem(item) {
+  return ownerEmails[(item?.code || "").split("-")[0]] || "";
+}
 const supabaseConfig = window.SUPABASE_CONFIG || {};
 let supabasePromise;
 let soldStates = {};
@@ -29,6 +39,10 @@ function statusLabel(item) {
   return '판매 중';
 }
 
+function shopItemStatus(item) {
+  return soldStates[item.id] ? '판매 완료' : statusLabel(item);
+}
+
 function shopCaption(text) {
   return (text || '')
     .replace(/\s*박물관에서\s*소장\s*후\s*[^.]*?(?:예정|될 예정)\.?/gu, '')
@@ -51,9 +65,15 @@ function refreshCardSoldState(itemId, sold) {
   document.querySelectorAll(`.object-card[data-item-id="${CSS.escape(itemId)}"]`).forEach((card) => {
     const mark = card.querySelector('.sold-indicator');
     const badge = card.querySelector('.status-tag');
+    const item = shopItems.find((entry) => entry.id === itemId);
     if (mark) mark.hidden = !sold;
-    if (badge && sold) badge.textContent = '판매 완료';
+    if (badge && item) badge.textContent = shopItemStatus(item);
   });
+  const item = shopItems.find((entry) => entry.id === itemId);
+  const purchaseOption = [...document.querySelectorAll('#owner-item option')].find((option) => option.value === itemId);
+  if (purchaseOption && item) {
+    purchaseOption.textContent = displayTitle(item) + ' (' + item.code + ') · ' + shopItemStatus(item);
+  }
 }
 
 async function loadSoldStates() {
@@ -90,7 +110,7 @@ if (archiveGrid) {
 function setActiveNav() {
   const page = location.pathname.split('/').pop() || 'index.html';
   const collection = new URLSearchParams(location.search).get('collection');
-  const active = page === 'product.html' ? (collection === 'shop' ? 'shop' : 'archiving') : page === 'archiving.html' || page === 'archiving-all.html' ? 'archiving' : page === 'shop.html' || page === 'shop-all.html' ? 'shop' : '';
+  const active = page === 'product.html' ? (collection === 'shop' ? 'shop' : 'archiving') : page === 'archiving.html' || page === 'archiving-all.html' ? 'archiving' : page === 'shop.html' || page === 'shop-all.html' ? 'shop' : page === 'how.html' ? 'how' : '';
   document.querySelectorAll('.side-nav a').forEach((link) => {
     if (link.getAttribute('href') === `${active}.html`) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
@@ -300,6 +320,11 @@ if (archiveProduct && detailRoot) {
     meta.innerHTML = facts.map(([label, value]) => `<div class="detail-fact"><dt>${label}</dt><dd>${value}</dd></div>`).join('');
     document.querySelector('.detail-description').before(Object.assign(document.createElement('h2'), { className: 'caption-heading', textContent: '캡션' }));
     document.querySelector('.detail-description').after(meta);
+    const purchaseLink = document.createElement('a');
+    purchaseLink.className = 'purchase-contact-link';
+    purchaseLink.href = `how.html?item=${encodeURIComponent(archiveProduct.id)}`;
+    purchaseLink.textContent = '구매 문의 메일 작성하기 ↗';
+    meta.after(purchaseLink);
     document.querySelector('#detail-tags').replaceChildren(statusTag(statusLabel(archiveProduct)));
     const actions = document.querySelector('.detail-actions');
     actions.replaceChildren();
@@ -322,14 +347,174 @@ if (detailRoot && !detailBack) {
 }
 
 const purchaseEmailForm = document.querySelector('#purchase-email-form');
-purchaseEmailForm?.addEventListener('submit', (event) => {
-  event.preventDefault();
-  const email = purchaseEmailForm.querySelector('#owner-email').value.trim();
-  const subject = encodeURIComponent('구매 의사 전달');
-  const body = encodeURIComponent('안녕하세요. 상품 구매 의사를 전합니다.');
-  const feedback = purchaseEmailForm.querySelector('.purchase-email-feedback');
-  feedback.textContent = '메일 앱에서 내용을 확인한 뒤 전송해 주세요.';
-  window.location.href = `mailto:${encodeURIComponent(email)}?subject=${subject}&body=${body}`;
-});
+if (purchaseEmailForm) {
+  const ownerSelect = purchaseEmailForm.querySelector('#owner-email');
+  const itemSelect = purchaseEmailForm.querySelector('#owner-item');
+  const initialItemId = new URLSearchParams(location.search).get('item');
+  const eligibleItems = shopItems.filter((item) => ownerEmailForItem(item));
 
+  Object.entries(ownerEmails).forEach(([owner, email]) => {
+    const option = document.createElement('option');
+    option.value = email;
+    option.textContent = `${owner} — ${email}`;
+    ownerSelect.append(option);
+  });
+
+  const populateItems = (selectedOwner = ownerSelect.value, selectedId = '') => {
+    itemSelect.replaceChildren(new Option('상품을 선택하세요', ''));
+    eligibleItems
+      .filter((item) => !selectedOwner || ownerEmailForItem(item) === selectedOwner)
+      .forEach((item) => {
+        const option = document.createElement('option');
+        option.value = item.id;
+        option.textContent = displayTitle(item) + ' (' + item.code + ') · ' + shopItemStatus(item);
+        itemSelect.append(option);
+      });
+    if (selectedId && eligibleItems.some((item) => item.id === selectedId && (!selectedOwner || ownerEmailForItem(item) === selectedOwner))) {
+      itemSelect.value = selectedId;
+    }
+  };
+
+  const initialItem = eligibleItems.find((item) => item.id === initialItemId);
+  if (initialItem) ownerSelect.value = ownerEmailForItem(initialItem);
+  populateItems(ownerSelect.value, initialItem?.id || '');
+
+  ownerSelect.addEventListener('change', () => {
+    const selectedItem = eligibleItems.find((item) => item.id === itemSelect.value);
+    const keepSelection = selectedItem && ownerEmailForItem(selectedItem) === ownerSelect.value ? selectedItem.id : '';
+    populateItems(ownerSelect.value, keepSelection);
+  });
+
+  itemSelect.addEventListener('change', () => {
+    const selectedItem = eligibleItems.find((item) => item.id === itemSelect.value);
+    if (selectedItem) ownerSelect.value = ownerEmailForItem(selectedItem);
+  });
+
+  purchaseEmailForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const item = eligibleItems.find((entry) => entry.id === itemSelect.value);
+    const email = ownerSelect.value;
+    if (!item || !email || ownerEmailForItem(item) !== email) return;
+
+    const buyerName = purchaseEmailForm.querySelector('#buyer-name').value.trim();
+    const buyerEmail = purchaseEmailForm.querySelector('#buyer-email').value.trim();
+    const offerPrice = Number(purchaseEmailForm.querySelector('#offer-price').value);
+    const note = purchaseEmailForm.querySelector('#purchase-note').value.trim();
+    const gmailWindow = window.open('about:blank', '_blank');
+    if (gmailWindow) gmailWindow.opener = null;
+    const code = item.captionCode || item.code;
+    const orderDate = new Date().toLocaleDateString('ko-KR');
+    const formattedPrice = offerPrice.toLocaleString('ko-KR') + '원';
+    const sections = [
+      ['구매 희망 상품', displayTitle(item) + ' (' + code + ')'],
+      ['상품 상태', shopItemStatus(item)],
+      ['상품 소유자 이메일', email],
+      ['구매자 이름', buyerName],
+      ['구매자 이메일', buyerEmail],
+      ['제안 가격', formattedPrice],
+      ['추가 메시지', note || '(없음)']
+    ];
+
+    const canvas = document.createElement('canvas');
+    canvas.width = 1200;
+    canvas.height = 100;
+    let ctx = canvas.getContext('2d');
+    const wrapText = (text, font, maxWidth) => {
+      ctx.font = font;
+      return String(text).split(/\r?\n/).flatMap((paragraph) => {
+        const chars = Array.from(paragraph);
+        if (!chars.length) return [''];
+        const lines = [];
+        let line = '';
+        chars.forEach((char) => {
+          if (line && ctx.measureText(line + char).width > maxWidth) {
+            lines.push(line);
+            line = char;
+          } else {
+            line += char;
+          }
+        });
+        lines.push(line);
+        return lines;
+      });
+    };
+    const rows = sections.map(([label, value]) => ({
+      label,
+      lines: wrapText(value, '30px "Gowun Batang", serif', 1024)
+    }));
+    canvas.height = 330 + rows.reduce((height, row) => height + 96 + row.lines.length * 46, 0) + 92;
+    ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    ctx.fillStyle = '#d52d2d';
+    ctx.beginPath();
+    ctx.arc(1080, 90, 18, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#555555';
+    ctx.font = '20px "Gowun Batang", serif';
+    ctx.fillText('FORGOTTEN MATTERS', 84, 96);
+    ctx.fillStyle = '#111111';
+    ctx.font = '48px "Gowun Batang", serif';
+    ctx.fillText('구매 주문서', 84, 205);
+    ctx.strokeStyle = '#cccccc';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(84, 254);
+    ctx.lineTo(1116, 254);
+    ctx.stroke();
+
+    let y = 310;
+    rows.forEach((row) => {
+      ctx.fillStyle = '#777777';
+      ctx.font = '20px "Gowun Batang", serif';
+      ctx.fillText(row.label, 84, y);
+      y += 42;
+      ctx.fillStyle = '#111111';
+      ctx.font = '30px "Gowun Batang", serif';
+      row.lines.forEach((line) => {
+        ctx.fillText(line, 84, y);
+        y += 46;
+      });
+      y += 24;
+      ctx.strokeStyle = '#e2e2e2';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(84, y);
+      ctx.lineTo(1116, y);
+      ctx.stroke();
+      y += 30;
+    });
+    ctx.fillStyle = '#777777';
+    ctx.font = '18px "Gowun Batang", serif';
+    ctx.fillText('작성일  ' + orderDate, 84, canvas.height - 48);
+
+    const filename = 'order-' + item.code + '-' + new Date().toISOString().slice(0, 10) + '.png';
+    const download = document.createElement('a');
+    download.href = canvas.toDataURL('image/png');
+    download.download = filename;
+    document.body.append(download);
+    download.click();
+    download.remove();
+
+    const subject = encodeURIComponent('[구매 문의] ' + displayTitle(item) + ' (' + code + ')');
+    const body = encodeURIComponent([
+      '안녕하세요. 아래 상품의 구매를 희망합니다.',
+      '',
+      '상품: ' + displayTitle(item) + ' (' + code + ')',
+      '구매자 이름: ' + buyerName,
+      '구매자 이메일: ' + buyerEmail,
+      '제안 가격: ' + formattedPrice,
+      '',
+      '주문서 이미지 파일을 첨부해 주세요: ' + filename,
+      '',
+      '추가 메시지:',
+      note || '(없음)'
+    ].join('\n'));
+    purchaseEmailForm.querySelector('.purchase-email-feedback').textContent = '주문서를 저장했습니다. Gmail에서 다운로드한 PNG를 첨부해 보내 주세요.';
+    const gmailUrl = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(email) + '&su=' + subject + '&body=' + body;
+    if (gmailWindow) gmailWindow.location.href = gmailUrl;
+    else window.location.href = gmailUrl;
+  });
+}
 loadSoldStates();

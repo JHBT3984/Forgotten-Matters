@@ -20,18 +20,44 @@
     <section class="how-content page-content">
       <p class="how-eyebrow">how to purchase</p>
       <h1>구매 방법</h1>
-      <p class="how-instruction">구매하고 싶은 상품의 주인에게 이메일로 구매 의사를 보냅니다.</p>
+      <p class="how-instruction">구매할 상품과 소유자 이메일을 선택하고, 구매자 정보를 적어 구매 의사를 전해 주세요. 본인 이름과 희망 가격을 함께 제시해 주세요. 이메일 작성은 Gmail에서만 지원합니다. 주문서 PNG를 저장한 뒤 Gmail에서 직접 첨부해 보내 주세요.</p>
       <form class="purchase-email-form" id="purchase-email-form">
-        <label for="owner-email">상품 주인의 이메일 주소</label>
-        <div class="purchase-email-row">
-          <input id="owner-email" name="owner-email" type="email" autocomplete="email" placeholder="이메일 주소를 입력하세요" required />
-          <button type="submit">이메일 작성하기 ↗</button>
+        <div class="purchase-email-fields">
+          <div class="purchase-email-field">
+            <label for="owner-email">상품 소유자 이메일</label>
+            <select id="owner-email" name="owner-email" required>
+              <option value="">이메일을 선택하세요</option>
+            </select>
+          </div>
+          <div class="purchase-email-field">
+            <label for="owner-item">구매 희망 상품</label>
+            <select id="owner-item" name="owner-item" required>
+              <option value="">상품을 선택하세요</option>
+            </select>
+          </div>
+          <div class="purchase-email-field">
+            <label for="buyer-name">구매자 이름</label>
+            <input id="buyer-name" name="buyer-name" type="text" autocomplete="name" placeholder="본인 이름을 입력하세요" required />
+          </div>
+          <div class="purchase-email-field">
+            <label for="buyer-email">구매자 이메일</label>
+            <input id="buyer-email" name="buyer-email" type="email" autocomplete="email" placeholder="답변받을 이메일 주소" required />
+          </div>
+          <div class="purchase-email-field">
+            <label for="offer-price">제안 가격 (원)</label>
+            <input id="offer-price" name="offer-price" type="number" min="1" step="1" inputmode="numeric" placeholder="희망 가격을 입력하세요" required />
+          </div>
         </div>
-        <p class="purchase-email-feedback" role="status">입력한 주소로 이메일 작성 창을 엽니다.</p>
+        <label class="purchase-note-label" for="purchase-note">추가 메시지</label>
+        <textarea class="purchase-note" id="purchase-note" name="purchase-note" maxlength="1000" placeholder="상품에 관해 전하고 싶은 내용을 적어 주세요"></textarea>
+        <div class="purchase-email-row">
+          <button type="submit">주문서 저장 후 Gmail 열기 ↗</button>
+        </div>
+        <p class="purchase-email-feedback" role="status">주문서를 PNG로 저장한 뒤 Gmail 작성 화면을 엽니다. 다운로드한 이미지를 첨부해 보내 주세요.</p>
       </form>
     </section>
   </main>
   <dialog class="search-dialog"><form method="dialog"><button class="close" aria-label="닫기">×</button><label for="query">search</label><div class="search-row"><input id="query" type="search"><button class="submit-search">search ↗</button></div></form></dialog>
-  <script src="supabase-config.js"></script><script src="script.js"></script>
+  <script src="archive-works.js"></script><script src="supabase-config.js"></script><script src="script.js"></script>
 </body>
 </html>
